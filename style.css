@@ -1,0 +1,341 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050a18;
+    color: #eef2ff;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+.scene {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 55px 20px 90px;
+    background: red
+        radial-gradient(
+            ellipse 45% 30% at 50% 0%,
+            rgba(185, 205, 255, .22),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(65, 85, 155, .16),
+            transparent 65%
+        ),
+        linear-gradient(180deg, #050a18, #0b1430 65%, #050a18);
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 80% 15%, #b9caff 99%, transparent),
+        radial-gradient(1px 1px at 35% 65%, white 99%, transparent),
+        radial-gradient(2px 2px at 65% 80%, #cbd8ff 99%, transparent),
+        radial-gradient(1px 1px at 90% 55%, white 99%, transparent),
+        radial-gradient(1px 1px at 20% 85%, #cbd8ff 99%, transparent);
+    background-size: 350px 350px;
+    opacity: .65;
+}
+
+.heading {
+    position: relative;
+    z-index: 2;
+}
+
+.heading > p:first-child,
+.message-label {
+    color: #a8bce9;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.heading h1 {
+    margin: 22px 0 15px;
+    font-size: clamp(48px, 8vw, 82px);
+    font-weight: 400;
+}
+
+.heading h1 span {
+    color: #a9c0ff;
+    font-style: italic;
+}
+
+.subtitle {
+    color: #aebbd7;
+    font-size: 15px;
+}
+
+/* BOUQUET */
+
+.bouquet {
+    position: relative;
+    width: min(650px, 100%);
+    height: 490px;
+    margin: 35px auto 0;
+}
+
+
+.stems {
+    position: absolute;
+    width: 300px;
+    height: 340px;
+    left: 50%;
+    top: 35%;
+    transform: translateX(-50%);
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    width: 5px;
+    height: var(--height);
+    left: var(--left);
+    background: linear-gradient(
+        90deg,
+        #344c39,
+        #829b70,
+        #405d43
+    );
+    border-radius: 50%;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: stemGrow 2.2s ease-out forwards;
+    animation-delay: var(--delay);
+        rotate: 0deg;
+    animation:
+        stemGrow 2.2s ease-out forwards,
+        stemSway 5s ease-in-out 3s infinite alternate;
+}
+
+@keyframes stemGrow {
+    to {
+        transform: scaleY(1);
+    }
+    
+}
+@keyframes stemSway {
+    from {
+        rotate: -1deg;
+    }
+    to {
+        rotate: 1deg;
+    }
+}
+.stem::before,
+.stem::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 13px;
+    background: linear-gradient(90deg, #405d43, #91a879);
+    border-radius: 100% 0 100% 0;
+    opacity: 0;
+    transform: scale(0);
+    animation: leafUnfurl .9s ease-out forwards;
+    animation-delay: calc(var(--delay) + 2.2s);
+}
+
+.stem::before {
+    left: 3px;
+    top: 42%;
+    transform-origin: left center;
+    rotate: -25deg;
+}
+
+.stem::after {
+    right: 3px;
+    top: 65%;
+    transform-origin: right center;
+    rotate: 155deg;
+}
+
+@keyframes leafUnfurl {
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+/* FLOWERS */
+
+.flower {
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    left: 50%;
+    top: 32%;
+    transform: translate(-50%, -50%);
+}
+
+.flower-one {
+    margin-top: -90px;
+    z-index: 3;
+}
+
+.flower-two {
+    margin-left: -125px;
+    margin-top: 5px;
+    transform: translate(-50%, -50%) scale(.85) rotate(-12deg);
+    z-index: 2;
+}
+
+.flower-three {
+    margin-left: 125px;
+    margin-top: 5px;
+    transform: translate(-50%, -50%) scale(.88) rotate(12deg);
+    z-index: 2;
+}
+
+.petals {
+    position: absolute;
+    inset: 0;
+}
+
+.petal {
+    position: absolute;
+    width: 66px;
+    height: 112px;
+    left: 50%;
+    top: 50%;
+    margin-left: -33px;
+    margin-top: -100px;
+    transform-origin: 50% 100%;
+    border-radius: 50% 50% 42% 42% / 65% 65% 35% 35%;
+    background:
+        radial-gradient(ellipse at 50% 75%, #b8c2db 0%, transparent 35%),
+        linear-gradient(100deg, #cbd4e9, #fff 45%, #e4e9f7 75%, #fff);
+    box-shadow: inset 0 -8px 15px rgba(100, 115, 155, .12),
+                0 0 15px rgba(220, 230, 255, .12);
+    opacity: 0;
+    transform: rotate(var(--angle)) scale(.08);
+    animation: bloom 1.7s ease-out forwards;
+    animation-delay: var(--delay);
+}
+
+.p1 { --angle: 0deg; --delay: .3s; }
+.p2 { --angle: 60deg; --delay: .65s; }
+.p3 { --angle: 120deg; --delay: 1s; }
+.p4 { --angle: 180deg; --delay: 1.35s; }
+.p5 { --angle: 240deg; --delay: 1.7s; }
+.p6 { --angle: 300deg; --delay: 2.05s; }
+
+.flower-two .petal {
+    animation-delay: calc(var(--delay) + 2.2s);
+}
+
+.flower-three .petal {
+    animation-delay: calc(var(--delay) + 4s);
+}
+
+@keyframes bloom {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--angle)) scale(.08);
+    }
+    70% {
+        opacity: 1;
+        transform: rotate(calc(var(--angle) - 5deg)) scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(var(--angle)) scale(1);
+    }
+}
+
+.center {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #d4a94f, #8f6830);
+    box-shadow: 0 0 15px rgba(230, 190, 100, .4);
+    opacity: 0;
+    animation: centerAppear .8s ease forwards;
+    animation-delay: 2.8s;
+}
+
+.flower-two .center { animation-delay: 5s; }
+.flower-three .center { animation-delay: 6.8s; }
+
+@keyframes centerAppear {
+    to { opacity: 1; }
+}
+
+/* APOLOGY MESSAGE */
+
+.message {
+    position: relative;
+    z-index: 4;
+    width: min(580px, 92%);
+    margin: -5px auto 0;
+    padding: 35px 25px;
+    border-top: 1px solid rgba(170, 190, 240, .2);
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.8s ease, transform 1.8s ease;
+}
+.message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.message h2 {
+    margin: 15px 0;
+    color: #dce6ff;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+.message > p:not(.message-label):not(.signature) {
+    color: #b8c5df;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #a9c0ff;
+    font-style: italic;
+    font-size: 18px;
+}
+
+@keyframes messageAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 550px) {
+    .bouquet {
+        height: 390px;
+        transform: scale(.85);
+        transform-origin: top center;
+        margin-bottom: -55px;
+    }
+
+    .message {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
